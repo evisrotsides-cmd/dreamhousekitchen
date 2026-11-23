@@ -1,9 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
-import { brand, contactIsPlaceholder, contacts } from "../data/site";
+import { contacts } from "../data/site";
 import { collections } from "../data/collections";
-
-const emailPending = contactIsPlaceholder(contacts.email);
 ---
 
 <Base
@@ -15,7 +13,7 @@ const emailPending = contactIsPlaceholder(contacts.email);
       <p class="eyebrow">Contact</p>
       <h1>Request a custom kitchen quote</h1>
       <p class="lede">
-        The form opens an email to {brand.en}. It does not store the message anywhere on this site.
+        The form opens an email to {contacts.email}. It does not store the message anywhere on this site.
       </p>
     </div>
   </section>
@@ -33,25 +31,19 @@ const emailPending = contactIsPlaceholder(contacts.email);
             <span>Phone</span>
             <a href={`tel:${contacts.phoneTel}`}>{contacts.phoneDisplay}</a>
           </li>
-        </ul>
-        <p class="eyebrow" style="margin-top: 1.4rem">Still to be confirmed</p>
-        <ul class="placeholder-list">
           <li>
             <span>Email</span>
-            <span class="tbc">{contacts.email}</span>
+            <a href={`mailto:${contacts.email}`}>{contacts.email}</a>
           </li>
           <li>
             <span>WhatsApp</span>
-            <span class="tbc">{contacts.whatsapp}</span>
+            <a href={contacts.whatsappUrl}>{contacts.whatsappDisplay}</a>
           </li>
           <li>
-            <span>Social links</span>
-            <span class="tbc">{contacts.social}</span>
+            <span>WeChat</span>
+            <span>{contacts.wechat}</span>
           </li>
         </ul>
-        <p class="form-note">
-          The telephone is a phone number only. WhatsApp is listed separately until it is confirmed. Replace the dashed lines in <code>src/data/site.ts</code>.
-        </p>
       </div>
 
       <form id="quote" data-email={contacts.email} novalidate>
@@ -78,13 +70,6 @@ const emailPending = contactIsPlaceholder(contacts.email);
           Message
           <textarea name="message" required placeholder="Which kitchen, and what you would like to know."></textarea>
         </label>
-        {
-          emailPending && (
-            <p class="form-note">
-              The recipient is still the placeholder address, so this cannot reach the company until that line in src/data/site.ts is replaced. The button still opens your mail app with the draft.
-            </p>
-          )
-        }
         <button class="submit" type="submit">Compose email</button>
         <p id="form-status" role="status"></p>
       </form>
@@ -108,11 +93,7 @@ const emailPending = contactIsPlaceholder(contacts.email);
         String(data.get("message") || ""),
       ];
       const href = `mailto:${email}?subject=${encodeURIComponent("Dream House quote request")}&body=${encodeURIComponent(lines.join("\n"))}`;
-      if (status) {
-        status.textContent = email.includes("[")
-          ? "Opening your mail app. The address is still a placeholder in src/data/site.ts, so replace it before this can be delivered."
-          : "Opening your mail app with this enquiry.";
-      }
+      if (status) status.textContent = "Opening your mail app with this enquiry.";
       window.location.href = href;
     });
   </script>

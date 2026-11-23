@@ -16,9 +16,9 @@ import { brand, contacts } from "../data/site";
       <a href={`tel:${contacts.phoneTel}`}>{contacts.phoneDisplay}</a>
     </p>
     <p>
-      <span class="tbc">{contacts.email}</span><br />
-      <span class="tbc">{contacts.whatsapp}</span><br />
-      <span class="tbc">{contacts.social}</span>
+      <a href={`mailto:${contacts.email}`}>{contacts.email}</a><br />
+      <a href={contacts.whatsappUrl}>WhatsApp {contacts.whatsappDisplay}</a><br />
+      WeChat {contacts.wechat}
     </p>
     <nav aria-label="Footer">
       <a href="/collections">Collections</a>

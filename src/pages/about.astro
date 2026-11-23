@@ -43,27 +43,13 @@ import { catalogues } from "../data/catalogues";
       <p class="caption">Printed on the Kitchen A cover.</p>
       <p>
         {contacts.address}<br />
-        <a href={`tel:${contacts.phoneTel}`}>{contacts.phoneDisplay}</a>
+        <a href={`tel:${contacts.phoneTel}`}>{contacts.phoneDisplay}</a><br />
+        <a href={`mailto:${contacts.email}`}>{contacts.email}</a><br />
+        <a href={contacts.whatsappUrl}>WhatsApp {contacts.whatsappDisplay}</a><br />
+        WeChat {contacts.wechat}
       </p>
       <p>
-        Email, WhatsApp and social links are not confirmed. The telephone above is not a WhatsApp number.
-      </p>
-      <ul class="placeholder-list">
-        <li>
-          <span>Email</span>
-          <span class="tbc">{contacts.email}</span>
-        </li>
-        <li>
-          <span>WhatsApp</span>
-          <span class="tbc">{contacts.whatsapp}</span>
-        </li>
-        <li>
-          <span>Social links</span>
-          <span class="tbc">{contacts.social}</span>
-        </li>
-      </ul>
-      <p>
-        Replace those dashed lines in <code>src/data/site.ts</code>. Collection names are in <code>src/data/collections.ts</code>.
+        Collection names are in <code>src/data/collections.ts</code>.
       </p>
     </div>
   </section>

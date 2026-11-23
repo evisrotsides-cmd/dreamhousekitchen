@@ -2,8 +2,9 @@
  * Company facts and anything still waiting on the owner.
  * Search the project for "TBC" or "to be confirmed" to find every placeholder.
  *
- * Confirmed: English name Dream House, the Guangzhou address, and the telephone.
- * Email, WhatsApp and social links are still unconfirmed. The telephone is not a WhatsApp number.
+ * Confirmed: English name Dream House, the Guangzhou address, telephone,
+ * email dreamhouse_kitchen@163.com, WhatsApp and WeChat on the same number.
+ * Social profile links are still unconfirmed and are not shown.
  *
  * To add kitchens, edit src/data/catalogues.ts and src/data/collections.ts.
  */
@@ -16,11 +17,12 @@ export const brand = {
 } as const;
 
 export const contacts = {
-  email: "[Email address – to be confirmed]",
+  email: "dreamhouse_kitchen@163.com",
   phoneDisplay: "+86 182 0067 5111",
   phoneTel: "+8618200675111",
-  whatsapp: "[WhatsApp – TBC]",
-  social: "[Social links – TBC]",
+  whatsappDisplay: "+86 182 0067 5111",
+  whatsappUrl: "https://wa.me/8618200675111",
+  wechat: "+86 182 0067 5111",
   address: "No. 2-2, Nan'an Road, Liwan District, Guangzhou, China",
 } as const;
 

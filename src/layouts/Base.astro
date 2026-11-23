@@ -59,6 +59,25 @@ const documentTitle = title.includes(brand.en) ? title : `${title} | ${brand.en}
       alternateName: brand.zh,
       url: siteUrl,
       telephone: contacts.phoneTel,
+      email: contacts.email,
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          contactType: "telephone",
+          telephone: contacts.phoneTel,
+        },
+        {
+          "@type": "ContactPoint",
+          contactType: "WhatsApp",
+          telephone: contacts.phoneTel,
+          url: contacts.whatsappUrl,
+        },
+        {
+          "@type": "ContactPoint",
+          contactType: "WeChat",
+          telephone: contacts.phoneTel,
+        },
+      ],
       address: {
         "@type": "PostalAddress",
         streetAddress: "No. 2-2, Nan'an Road, Liwan District",
@@ -74,6 +93,7 @@ const documentTitle = title.includes(brand.en) ? title : `${title} | ${brand.en}
       <slot />
     </main>
     <Footer />
+    <a class="whatsapp-float" href={contacts.whatsappUrl}>WhatsApp</a>
     <dialog class="lightbox" id="lightbox" aria-label="Photograph">
       <div class="lightbox-frame">
         <img id="lightbox-img" alt="" />
