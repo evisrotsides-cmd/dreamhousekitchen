@@ -11,26 +11,36 @@ const groups = catalogues.map((catalogue) => ({
 
 <Base
   title="Collections"
-  description="Kitchen collections photographed in the Dream House catalogues. Kitchen A is online; further ranges can be added in the same list."
+  description="Dream House kitchen collections from Kitchen Series A and B, and High-End Custom Kitchens editions A, B and C."
 >
   <section class="page-hero">
     <div class="wrap">
       <p class="eyebrow">Collections</p>
       <h1>The kitchens</h1>
       <p class="lede">
-        Each name is a working description of one group of catalogue pages. Edit the names in <code>src/data/collections.ts</code>. Further catalogues can be added beside Kitchen A without changing the pages.
+        Five catalogues. Each name describes one group of pages. Edit the names in <code>src/data/collections.ts</code>.
       </p>
+      <div class="series-nav" role="toolbar" aria-label="Filter by catalogue">
+        <button type="button" data-series="all" aria-pressed="true">All</button>
+        {
+          catalogues.map((catalogue) => (
+            <button type="button" data-series={catalogue.id} aria-pressed="false">
+              {catalogue.title}
+            </button>
+          ))
+        }
+      </div>
     </div>
   </section>
 
   {
     groups.map(({ catalogue, items }) => (
-      <section class="section" style="padding-top: 0">
+      <section class="section series-block" style="padding-top: 0" data-series={catalogue.id}>
         <div class="wrap catalogue-block">
           <header>
-            <p class="eyebrow">{catalogue.title}</p>
-            <h2>{catalogue.sourceTitle}</h2>
-            <p class="muted">{catalogue.sourceNote}</p>
+            <p class="eyebrow">{items.length} collections</p>
+            <h2>{catalogue.title}</h2>
+            <p class="muted">{catalogue.sourceTitle}. {catalogue.sourceNote}</p>
           </header>
           {items.length === 0 ? (
             <p>No collections have been added for this catalogue yet.</p>
@@ -65,3 +75,17 @@ const groups = catalogues.map((catalogue) => ({
     ))
   }
 </Base>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(".series-nav button"));
+  const blocks = Array.from(document.querySelectorAll<HTMLElement>(".series-block"));
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const series = button.dataset.series || "all";
+      buttons.forEach((item) => item.setAttribute("aria-pressed", item === button ? "true" : "false"));
+      blocks.forEach((block) => {
+        block.hidden = series !== "all" && block.dataset.series !== series;
+      });
+    });
+  });
+</script>

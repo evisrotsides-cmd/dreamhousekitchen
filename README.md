@@ -19,7 +19,7 @@ Anything still waiting on the owner is in one file:
 
 Collection names and the text that describes each kitchen:
 
-- `src/data/catalogues.ts` — one entry per catalogue. Add a book here first.
+- `src/data/catalogues.ts` — one entry per catalogue, in display order. Add a book here first. The five catalogues are Kitchen Series A and B, then High-End Custom Kitchens A, B and C.
 - `src/data/collections.ts` — every collection. Append an object. The first image is the hero. Put files in `public/images/<catalogueId>/` named `pNNN.jpg` (catalogue page number).
 
 The site is English only. There is no language switcher. 德卡斯 and the printed catalogue title stay as names.

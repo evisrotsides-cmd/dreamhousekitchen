@@ -3,7 +3,6 @@ import Base from "../layouts/Base.astro";
 import { brand, contacts } from "../data/site";
 import { catalogues } from "../data/catalogues";
 
-const kitchen = catalogues[0];
 ---
 
 <Base
@@ -21,10 +20,19 @@ const kitchen = catalogues[0];
   <section class="section" style="padding-top: 0">
     <div class="wrap prose">
       <p>
-        {brand.en} ({brand.zh}) is a kitchen cabinet manufacturer in China. This site is a photograph record of the {kitchen.title} catalogue, whose cover is titled {kitchen.sourceTitle}.
+        {brand.en} ({brand.zh}) is a kitchen cabinet manufacturer in China. This site is a photograph record of five catalogues.
       </p>
+      <ul>
+        {
+          catalogues.map((catalogue) => (
+            <li>
+              {catalogue.title}. The cover reads {catalogue.sourceTitle}.
+            </li>
+          ))
+        }
+      </ul>
       <p>
-        The cover also prints a house monogram with the letters {brand.monogram}, the name {brand.zh}, and the single word DREAMHOUSE. The company’s English name is {brand.en}.
+        Each cover prints a house monogram with the letters {brand.monogram}, the name {brand.zh}, and the single word DREAMHOUSE. The company’s English name is {brand.en}.
       </p>
       <img
         class="cover-lockup"

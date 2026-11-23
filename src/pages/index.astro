@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { brand, seo } from "../data/site";
-import { catalogues } from "../data/catalogues";
+import { catalogueById, catalogues } from "../data/catalogues";
 import {
   collections,
   featuredCollections,
@@ -13,7 +13,6 @@ const hero = collections[0];
 const heroImage = hero.images[0];
 const heroSize = imageSize(heroImage.file);
 const featured = featuredCollections();
-const kitchen = catalogues[0];
 ---
 
 <Base title={seo.title} description={seo.description} image={imageSrc(hero.catalogueId, heroImage.file)}>
@@ -30,7 +29,7 @@ const kitchen = catalogues[0];
       <h1>{brand.en}</h1>
       <p class="zh">{brand.zh}</p>
       <p class="lede">
-        Photographs from the Kitchen A catalogue. {collections.length} collections, named for the timber, stone and metal visible in each group of pages.
+        Photographs from five catalogues. {collections.length} collections, named for the timber, stone and metal visible in each group of pages.
       </p>
       <div class="actions">
         <a class="btn" href="/collections">View collections</a>
@@ -47,27 +46,23 @@ const kitchen = catalogues[0];
       </div>
       <div class="prose">
         <p>
-          {brand.en} ({brand.zh}) makes kitchen cabinets in China. The photographs here are taken from one book, {kitchen.title}. Its cover reads {kitchen.sourceTitle}.
+          {brand.en} ({brand.zh}) makes kitchen cabinets in China. The photographs are taken from five catalogues: two kitchen series and three editions of high-end custom kitchens.
         </p>
         <p>
           Each collection is a run of pages that show one kitchen. The names describe finishes you can see — colour, grain, stone and metal — and can be renamed in the collections file.
         </p>
         <dl class="facts">
-          <div>
-            <dt>Catalogue</dt>
-            <dd>{kitchen.title}</dd>
-          </div>
-          <div>
-            <dt>Cover title</dt>
-            <dd>{kitchen.sourceTitle}</dd>
-          </div>
+          {
+            catalogues.map((catalogue) => (
+              <div>
+                <dt>{catalogue.title}</dt>
+                <dd>{catalogue.sourceTitle}</dd>
+              </div>
+            ))
+          }
           <div>
             <dt>Collections</dt>
             <dd>{collections.length}</dd>
-          </div>
-          <div>
-            <dt>Language</dt>
-            <dd>English</dd>
           </div>
         </dl>
       </div>
@@ -77,7 +72,7 @@ const kitchen = catalogues[0];
   <section class="section" style="padding-top: 0">
     <div class="wrap">
       <p class="eyebrow">Selected</p>
-      <h2>From the book</h2>
+      <h2>From the catalogues</h2>
       <div class="card-grid" style="margin-top: 1.5rem">
         {
           featured.map((collection, index) => {
@@ -93,7 +88,7 @@ const kitchen = catalogues[0];
                   loading="lazy"
                 />
                 <div>
-                  <div class="index">{String(index + 1).padStart(2, "0")}</div>
+                  <div class="index">{catalogueById(collection.catalogueId).title}</div>
                   <h3>{collection.name}</h3>
                   <p>{collection.summary}</p>
                 </div>
