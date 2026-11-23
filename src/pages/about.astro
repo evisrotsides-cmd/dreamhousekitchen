@@ -1,0 +1,63 @@
+---
+import Base from "../layouts/Base.astro";
+import { brand, contacts } from "../data/site";
+import { catalogues } from "../data/catalogues";
+
+const kitchen = catalogues[0];
+---
+
+<Base
+  title="About"
+  description="Dream House (德卡斯) makes kitchen cabinets. Company details that are not in the catalogue are left as placeholders."
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h1>{brand.en}</h1>
+      <p class="lede">{brand.zh}</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap prose">
+      <p>
+        {brand.en} ({brand.zh}) is a kitchen cabinet manufacturer in China. This site is a photograph record of the {kitchen.title} catalogue, whose cover is titled {kitchen.sourceTitle}.
+      </p>
+      <p>
+        The cover also prints a house monogram with the letters {brand.monogram}, the name {brand.zh}, and the single word DREAMHOUSE. The company’s English name is {brand.en}.
+      </p>
+      <img
+        class="cover-lockup"
+        src="/brand/cover-lockup.png"
+        width="1004"
+        height="260"
+        alt="Catalogue cover mark: a house monogram with DK, the characters 德卡斯, and the word DREAMHOUSE."
+      />
+      <p class="caption">Printed on the Kitchen A cover.</p>
+      <p>
+        {contacts.address}<br />
+        <a href={`tel:${contacts.phoneTel}`}>{contacts.phoneDisplay}</a>
+      </p>
+      <p>
+        Email, WhatsApp and social links are not confirmed. The telephone above is not a WhatsApp number.
+      </p>
+      <ul class="placeholder-list">
+        <li>
+          <span>Email</span>
+          <span class="tbc">{contacts.email}</span>
+        </li>
+        <li>
+          <span>WhatsApp</span>
+          <span class="tbc">{contacts.whatsapp}</span>
+        </li>
+        <li>
+          <span>Social links</span>
+          <span class="tbc">{contacts.social}</span>
+        </li>
+      </ul>
+      <p>
+        Replace those dashed lines in <code>src/data/site.ts</code>. Collection names are in <code>src/data/collections.ts</code>.
+      </p>
+    </div>
+  </section>
+</Base>

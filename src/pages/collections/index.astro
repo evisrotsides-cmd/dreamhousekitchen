@@ -1,0 +1,67 @@
+---
+import Base from "../../layouts/Base.astro";
+import { catalogues } from "../../data/catalogues";
+import { collections, imageSize, imageSrc } from "../../data/collections";
+
+const groups = catalogues.map((catalogue) => ({
+  catalogue,
+  items: collections.filter((collection) => collection.catalogueId === catalogue.id),
+}));
+---
+
+<Base
+  title="Collections"
+  description="Kitchen collections photographed in the Dream House catalogues. Kitchen A is online; further ranges can be added in the same list."
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Collections</p>
+      <h1>The kitchens</h1>
+      <p class="lede">
+        Each name is a working description of one group of catalogue pages. Edit the names in <code>src/data/collections.ts</code>. Further catalogues can be added beside Kitchen A without changing the pages.
+      </p>
+    </div>
+  </section>
+
+  {
+    groups.map(({ catalogue, items }) => (
+      <section class="section" style="padding-top: 0">
+        <div class="wrap catalogue-block">
+          <header>
+            <p class="eyebrow">{catalogue.title}</p>
+            <h2>{catalogue.sourceTitle}</h2>
+            <p class="muted">{catalogue.sourceNote}</p>
+          </header>
+          {items.length === 0 ? (
+            <p>No collections have been added for this catalogue yet.</p>
+          ) : (
+            <div class="card-grid">
+              {items.map((collection, index) => {
+                const image = collection.images[0];
+                const size = imageSize(image.file);
+                return (
+                  <a class="card" href={`/collections/${collection.slug}`}>
+                    <img
+                      src={imageSrc(collection.catalogueId, image.file)}
+                      alt={image.alt}
+                      width={size.w}
+                      height={size.h}
+                      loading="lazy"
+                    />
+                    <div>
+                      <div class="index">
+                        {String(index + 1).padStart(2, "0")} · pages {collection.pageStart}–{collection.pageEnd}
+                      </div>
+                      <h3>{collection.name}</h3>
+                      <p>{collection.summary}</p>
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </section>
+    ))
+  }
+</Base>

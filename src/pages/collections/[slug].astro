@@ -1,0 +1,97 @@
+---
+import Base from "../../layouts/Base.astro";
+import { catalogueById } from "../../data/catalogues";
+import {
+  collectionNeighbours,
+  collections,
+  imageSize,
+  imageSrc,
+  type Collection,
+} from "../../data/collections";
+
+export function getStaticPaths() {
+  return collections.map((collection) => ({
+    params: { slug: collection.slug },
+    props: { collection },
+  }));
+}
+
+interface Props {
+  collection: Collection;
+}
+
+const { collection } = Astro.props;
+const catalogue = catalogueById(collection.catalogueId);
+const { previous, next } = collectionNeighbours(collection.slug);
+const hero = collection.images[0];
+---
+
+<Base
+  title={collection.name}
+  description={collection.summary}
+  image={imageSrc(collection.catalogueId, hero.file)}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="crumbs">
+        <a href="/collections">Collections</a>
+        <span aria-hidden="true">/</span>
+        <span>{catalogue.title}</span>
+      </p>
+      <p class="eyebrow">
+        Catalogue pages {collection.pageStart}–{collection.pageEnd} · a selection
+      </p>
+      <h1>{collection.name}</h1>
+      <p class="lede">{collection.description}</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0.5rem">
+    <div class="wrap-wide mosaic">
+      {
+        collection.images.map((image, index) => {
+          const size = imageSize(image.file);
+          const src = imageSrc(collection.catalogueId, image.file);
+          return (
+            <button
+              class="shot"
+              type="button"
+              data-full={src}
+              data-caption={`${collection.name} · catalogue page ${image.page}`}
+            >
+              <img
+                src={src}
+                alt={image.alt}
+                width={size.w}
+                height={size.h}
+                loading={index === 0 ? "eager" : "lazy"}
+              />
+            </button>
+          );
+        })
+      }
+    </div>
+    <div class="wrap neighbours">
+      {
+        previous ? (
+          <a href={`/collections/${previous.slug}`}>
+            <span class="index">Previous</span>
+            <strong>{previous.name}</strong>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        next ? (
+          <a href={`/collections/${next.slug}`}>
+            <span class="index">Next</span>
+            <strong>{next.name}</strong>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,127 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { brand, contacts, seo, siteUrl } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title = seo.title,
+  description = seo.description,
+  image = "/images/kitchen-a/p004.jpg",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, siteUrl).toString();
+const imageUrl = new URL(image, siteUrl).toString();
+const documentTitle = title === seo.title ? title : `${title} · ${brand.en}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{documentTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#16140f" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`${brand.en} ${brand.zh}`} />
+    <meta property="og:title" content={documentTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={documentTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: brand.en,
+      alternateName: brand.zh,
+      url: siteUrl,
+      description: seo.description,
+      telephone: contacts.phoneTel,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: contacts.address,
+      },
+    })} />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <Header />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer />
+    <dialog class="lightbox" id="lightbox" aria-label="Photograph">
+      <div class="lightbox-frame">
+        <img id="lightbox-img" alt="" />
+        <div class="lightbox-bar">
+          <p id="lightbox-caption"></p>
+          <div class="lightbox-actions">
+            <button type="button" id="lightbox-prev">Previous</button>
+            <button type="button" id="lightbox-next">Next</button>
+            <button type="button" id="lightbox-close">Close</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <script>
+      const dialog = document.querySelector<HTMLDialogElement>("#lightbox");
+      const img = document.querySelector<HTMLImageElement>("#lightbox-img");
+      const caption = document.querySelector("#lightbox-caption");
+      const shots = Array.from(document.querySelectorAll<HTMLButtonElement>(".shot"));
+      let index = 0;
+      let last: HTMLElement | null = null;
+
+      function show(next: number) {
+        if (!dialog || !img || !caption || shots.length === 0) return;
+        index = (next + shots.length) % shots.length;
+        const shot = shots[index];
+        const source = shot.querySelector("img");
+        img.src = shot.dataset.full || source?.currentSrc || source?.src || "";
+        img.alt = source?.alt || "";
+        caption.textContent = shot.dataset.caption || source?.alt || "";
+        if (!dialog.open) dialog.showModal();
+      }
+
+      shots.forEach((shot, i) => {
+        shot.addEventListener("click", () => {
+          last = shot;
+          show(i);
+        });
+      });
+
+      document.querySelector("#lightbox-prev")?.addEventListener("click", () => show(index - 1));
+      document.querySelector("#lightbox-next")?.addEventListener("click", () => show(index + 1));
+      document.querySelector("#lightbox-close")?.addEventListener("click", () => dialog?.close());
+
+      dialog?.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog?.addEventListener("close", () => last?.focus());
+      dialog?.addEventListener("cancel", () => last?.focus());
+
+      document.addEventListener("keydown", (event) => {
+        if (!dialog?.open) return;
+        if (event.key === "ArrowRight") show(index + 1);
+        if (event.key === "ArrowLeft") show(index - 1);
+      });
+    </script>
+  </body>
+</html>

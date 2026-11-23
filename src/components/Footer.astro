@@ -1,0 +1,29 @@
+---
+import { brand, contacts } from "../data/site";
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong>{brand.en}</strong>
+      <div>{brand.zh}</div>
+    </div>
+    <p>
+      Kitchen cabinets. Photographs from the Kitchen A catalogue.
+    </p>
+    <p>
+      {contacts.address}<br />
+      <a href={`tel:${contacts.phoneTel}`}>{contacts.phoneDisplay}</a>
+    </p>
+    <p>
+      <span class="tbc">{contacts.email}</span><br />
+      <span class="tbc">{contacts.whatsapp}</span><br />
+      <span class="tbc">{contacts.social}</span>
+    </p>
+    <nav aria-label="Footer">
+      <a href="/collections">Collections</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</footer>

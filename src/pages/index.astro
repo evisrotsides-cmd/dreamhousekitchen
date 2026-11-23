@@ -1,0 +1,145 @@
+---
+import Base from "../layouts/Base.astro";
+import { brand, seo } from "../data/site";
+import { catalogues } from "../data/catalogues";
+import {
+  collections,
+  featuredCollections,
+  imageSize,
+  imageSrc,
+} from "../data/collections";
+
+const hero = collections[0];
+const heroImage = hero.images[0];
+const heroSize = imageSize(heroImage.file);
+const featured = featuredCollections();
+const kitchen = catalogues[0];
+---
+
+<Base title={seo.title} description={seo.description} image={imageSrc(hero.catalogueId, heroImage.file)}>
+  <section class="hero">
+    <img
+      src={imageSrc(hero.catalogueId, heroImage.file)}
+      alt={heroImage.alt}
+      width={heroSize.w}
+      height={heroSize.h}
+      fetchpriority="high"
+    />
+    <div class="hero-copy wrap-wide">
+      <p class="eyebrow">Kitchen cabinets</p>
+      <h1>{brand.en}</h1>
+      <p class="zh">{brand.zh}</p>
+      <p class="lede">
+        Photographs from the Kitchen A catalogue. {collections.length} collections, named for the timber, stone and metal visible in each group of pages.
+      </p>
+      <div class="actions">
+        <a class="btn" href="/collections">View collections</a>
+        <a class="btn btn-ghost" href="/contact">Request a quote</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">The catalogue</p>
+        <h2>What this site shows</h2>
+      </div>
+      <div class="prose">
+        <p>
+          {brand.en} ({brand.zh}) makes kitchen cabinets in China. The photographs here are taken from one book, {kitchen.title}. Its cover reads {kitchen.sourceTitle}.
+        </p>
+        <p>
+          Each collection is a run of pages that show one kitchen. The names describe finishes you can see — colour, grain, stone and metal — and can be renamed in the collections file.
+        </p>
+        <dl class="facts">
+          <div>
+            <dt>Catalogue</dt>
+            <dd>{kitchen.title}</dd>
+          </div>
+          <div>
+            <dt>Cover title</dt>
+            <dd>{kitchen.sourceTitle}</dd>
+          </div>
+          <div>
+            <dt>Collections</dt>
+            <dd>{collections.length}</dd>
+          </div>
+          <div>
+            <dt>Language</dt>
+            <dd>English</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <p class="eyebrow">Selected</p>
+      <h2>From the book</h2>
+      <div class="card-grid" style="margin-top: 1.5rem">
+        {
+          featured.map((collection, index) => {
+            const image = collection.images[0];
+            const size = imageSize(image.file);
+            return (
+              <a class="card" href={`/collections/${collection.slug}`}>
+                <img
+                  src={imageSrc(collection.catalogueId, image.file)}
+                  alt={image.alt}
+                  width={size.w}
+                  height={size.h}
+                  loading="lazy"
+                />
+                <div>
+                  <div class="index">{String(index + 1).padStart(2, "0")}</div>
+                  <h3>{collection.name}</h3>
+                  <p>{collection.summary}</p>
+                </div>
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap-wide">
+      <p class="eyebrow">All sixteen</p>
+      <h2 style="margin-bottom: 1rem">One photograph from each collection</h2>
+      <div class="strip">
+        {
+          collections.map((collection) => {
+            const image = collection.images[0];
+            const size = imageSize(image.file);
+            return (
+              <a href={`/collections/${collection.slug}`}>
+                <img
+                  src={imageSrc(collection.catalogueId, image.file)}
+                  alt={image.alt}
+                  width={size.w}
+                  height={size.h}
+                  loading="lazy"
+                />
+                <span>{collection.name}</span>
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">Enquiry</p>
+      <h2>Ask about a collection.</h2>
+      <p class="lede" style="color: #e6dfd2">
+        Tell us which kitchen you are looking at. The address and telephone are on the contact page. Email, WhatsApp and social links are still to be confirmed.
+      </p>
+      <a class="btn" href="/contact">Request a quote</a>
+    </div>
+  </section>
+</Base>
