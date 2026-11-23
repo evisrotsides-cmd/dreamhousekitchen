@@ -215,58 +215,44 @@ h3 {
 }
 
 .hero {
-  position: relative;
-  min-height: calc(100svh - var(--header));
-  background: var(--dark);
-  color: #f6f1e8;
-  display: grid;
-  align-items: end;
+  background: var(--paper);
+}
+
+.hero picture {
+  display: block;
+  width: min(100%, 1800px);
+  margin-inline: auto;
 }
 
 .hero img {
-  position: absolute;
-  inset: 0;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  max-width: 1800px;
 }
 
-.hero::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 62%;
-  background: linear-gradient(to top, rgba(12, 10, 8, 0.78) 8%, rgba(12, 10, 8, 0));
-  pointer-events: none;
+.hero-intro {
+  padding-top: 2.4rem;
 }
 
-.hero-copy {
-  position: relative;
-  z-index: 1;
-  padding: 18vh 1.1rem 2.4rem;
+.hero-intro h1 {
+  font-size: clamp(2.8rem, 7vw, 5.4rem);
+  max-width: 14ch;
+  margin-bottom: 0.8rem;
 }
 
-.hero .eyebrow {
-  color: #f7f3ec;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+.hero-intro .lede {
+  margin: 0 0 1.3rem;
 }
 
-.hero h1 {
-  font-size: clamp(3.4rem, 12vw, 7.5rem);
-  color: #f7f3ec;
+.btn-solid {
+  background: var(--ink);
+  color: var(--paper);
 }
 
-.hero .zh {
-  margin: 0.35rem 0 0.9rem;
-  letter-spacing: 0.42em;
-  font-size: 0.85rem;
-}
-
-.hero .lede {
-  color: #efe8dc;
-  margin-bottom: 1.3rem;
+.btn-line {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
 }
 
 .actions {
@@ -345,10 +331,17 @@ h3 {
   gap: 0.7rem;
 }
 
-.card img {
+.card picture,
+.strip picture,
+.shot picture {
+  display: block;
+}
+
+.card img,
+.strip img,
+.shot img {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  height: auto;
   background: var(--paper-2);
 }
 
@@ -417,8 +410,7 @@ h3 {
 
 .strip img {
   width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
+  height: auto;
 }
 
 .strip span {
@@ -488,8 +480,7 @@ h3 {
 
 .shot img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
 }
 
 .shot figcaption,

@@ -24,13 +24,24 @@ export const contacts = {
   address: "No. 2-2, Nan'an Road, Liwan District, Guangzhou, China",
 } as const;
 
-/** Public site origin. Updated after the free host assigns an address. */
-export const siteUrl = "https://dreamhouse-kitchens.surge.sh";
+/** Preview builds set SITE_PREVIEW=1. They are not the public site. */
+export const isPreview = process.env.SITE_PREVIEW === "1";
+
+export const siteUrl = isPreview
+  ? "https://dreamhouse-kitchens-preview.surge.sh"
+  : "https://dreamhouse-kitchens.surge.sh";
 
 export const seo = {
-  title: "Dream House · Kitchen cabinets",
+  title: "Custom kitchen cabinets in Guangzhou | Dream House",
   description:
-    "Dream House (德卡斯) kitchen cabinets. Photographs from the Kitchen A catalogue, 橱柜系列A / KITCHEN.",
+    "Dream House (德卡斯) is a kitchen cabinet manufacturer in Guangzhou, China. Custom kitchens, made exactly your way, with the latest technology, at the best price.",
+} as const;
+
+export const heroImage = {
+  src: "/images/hero/a-p040.jpg",
+  alt: "Dark wood kitchen with a bronze island, sage-green stools, a lit glass cabinet and garden doors.",
+  width: 1800,
+  height: 1013,
 } as const;
 
 export function contactIsPlaceholder(value: string) {

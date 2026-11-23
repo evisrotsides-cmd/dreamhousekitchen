@@ -28,14 +28,19 @@ The site is English only. There is no language switcher. 德卡斯 and the print
 
 These JPEGs were rendered from the Kitchen A catalogue PDF, because the prepared `web-images` zip was not on the build machine. When the curated photographs arrive, replace the files in `public/images/kitchen-a/` (keep the `pNNN.jpg` names) or edit the list in `src/data/collections.ts`.
 
-## Hosting and a custom domain
+## Preview and production
 
-The preview is published at https://dreamhouse-kitchens.surge.sh from the `dist/` folder. Build command: `npm run build`.
+Do not publish unapproved work to the public site.
 
-To point a domain you own at this site:
+- **Preview** (noindex, not for Google): `npm run deploy:preview` publishes to https://dreamhouse-kitchens-preview.surge.sh
+- **Production** (only after the owner approves): `npm run deploy:production` publishes to https://dreamhouse-kitchens.surge.sh
 
-1. From this project, after `npm run build`, run `npx surge ./dist your-domain.com`. Surge prints the DNS records if the domain is not pointed at it yet.
+`npm run build:preview` is the same preview build without uploading. Preview sets `SITE_PREVIEW=1`, which points canonical URLs at the preview host and adds `noindex`.
+
+Surge must already be logged in (`npx surge login`), or set the token the CLI expects.
+
+To point a domain you own at the approved site:
+
+1. Publish production with `npm run deploy:production`, or run `npx surge ./dist your-domain.com` after `npm run build`. Surge prints the DNS records if the domain is not pointed at it yet.
 2. Add those records at your DNS host, then publish once more.
-3. Set `site` in `astro.config.mjs` and `siteUrl` in `src/data/site.ts` to `https://your-domain`, then rebuild and publish again so the sitemap and canonical links match.
-
-The Surge account is the owner’s email, so the domain can be added from that account. Confirm the verification email or the free address pauses about 90 minutes after the first publish. No paid domain is required for the preview.
+3. Set the production URL in `astro.config.mjs` and `src/data/site.ts`, then rebuild so the sitemap and canonical links match.

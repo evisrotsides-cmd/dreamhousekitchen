@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { catalogues } from "../../data/catalogues";
+import Photo from "../../components/Photo.astro";
 import { collections, imageSize, imageSrc } from "../../data/collections";
 
 const groups = catalogues.map((catalogue) => ({
@@ -10,13 +11,13 @@ const groups = catalogues.map((catalogue) => ({
 ---
 
 <Base
-  title="Collections"
-  description="Dream House kitchen collections from Kitchen Series A and B, and High-End Custom Kitchens editions A, B and C."
+  title="Custom kitchen collections | Dream House"
+  description="Custom kitchen cabinets by Dream House (德卡斯) in Guangzhou: Kitchen Series A and B, and High-End Custom Kitchens editions A, B and C."
 >
   <section class="page-hero">
     <div class="wrap">
       <p class="eyebrow">Collections</p>
-      <h1>The kitchens</h1>
+      <h1>Custom kitchen collections</h1>
       <p class="lede">
         Five catalogues. Each name describes one group of pages. Edit the names in <code>src/data/collections.ts</code>.
       </p>
@@ -51,12 +52,12 @@ const groups = catalogues.map((catalogue) => ({
                 const size = imageSize(image.file);
                 return (
                   <a class="card" href={`/collections/${collection.slug}`}>
-                    <img
+                    <Photo
                       src={imageSrc(collection.catalogueId, image.file)}
                       alt={image.alt}
                       width={size.w}
                       height={size.h}
-                      loading="lazy"
+                      sizes="(min-width: 760px) 50vw, 100vw"
                     />
                     <div>
                       <div class="index">

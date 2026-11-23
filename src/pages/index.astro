@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
-import { brand, seo } from "../data/site";
+import Photo from "../components/Photo.astro";
+import { brand, heroImage, seo } from "../data/site";
 import { catalogueById, catalogues } from "../data/catalogues";
 import {
   collections,
@@ -9,31 +10,38 @@ import {
   imageSrc,
 } from "../data/collections";
 
-const hero = collections[0];
-const heroImage = hero.images[0];
-const heroSize = imageSize(heroImage.file);
 const featured = featuredCollections();
+const heroSet = (ext: string) =>
+  `/images/hero/a-p040-900.${ext} 900w, /images/hero/a-p040.${ext} 1800w`;
 ---
 
-<Base title={seo.title} description={seo.description} image={imageSrc(hero.catalogueId, heroImage.file)}>
-  <section class="hero">
-    <img
-      src={imageSrc(hero.catalogueId, heroImage.file)}
-      alt={heroImage.alt}
-      width={heroSize.w}
-      height={heroSize.h}
-      fetchpriority="high"
-    />
-    <div class="hero-copy wrap-wide">
-      <p class="eyebrow">Kitchen cabinets</p>
-      <h1>{brand.en}</h1>
-      <p class="zh">{brand.zh}</p>
+<Base title={seo.title} description={seo.description} image={heroImage.src}>
+  <section class="hero" aria-label="Custom kitchen">
+    <picture>
+      <source type="image/avif" srcset={heroSet("avif")} sizes="(max-width: 1800px) 100vw, 1800px" />
+      <source type="image/webp" srcset={heroSet("webp")} sizes="(max-width: 1800px) 100vw, 1800px" />
+      <img
+        src={heroImage.src}
+        srcset={heroSet("jpg")}
+        sizes="(max-width: 1800px) 100vw, 1800px"
+        alt={heroImage.alt}
+        width={heroImage.width}
+        height={heroImage.height}
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+  </section>
+  <section class="section hero-intro">
+    <div class="wrap">
+      <p class="eyebrow">{brand.en} · {brand.zh}</p>
+      <h1>Custom kitchens, made exactly your way</h1>
       <p class="lede">
-        Photographs from five catalogues. {collections.length} collections, named for the timber, stone and metal visible in each group of pages.
+        A kitchen cabinet manufacturer in Guangzhou. Whatever you want, made with the latest technology, at the best price.
       </p>
       <div class="actions">
-        <a class="btn" href="/collections">View collections</a>
-        <a class="btn btn-ghost" href="/contact">Request a quote</a>
+        <a class="btn btn-solid" href="/collections">View collections</a>
+        <a class="btn btn-line" href="/contact">Request a quote</a>
       </div>
     </div>
   </section>
@@ -46,10 +54,10 @@ const featured = featuredCollections();
       </div>
       <div class="prose">
         <p>
-          {brand.en} ({brand.zh}) makes kitchen cabinets in China. The photographs are taken from five catalogues: two kitchen series and three editions of high-end custom kitchens.
+          {brand.en} ({brand.zh}) makes custom kitchen cabinets in China. The kitchen is yours to specify: customers can have whatever they want, made with the latest technology, at the best price.
         </p>
         <p>
-          Each collection is a run of pages that show one kitchen. The names describe finishes you can see — colour, grain, stone and metal — and can be renamed in the collections file.
+          The photographs are grouped into five catalogues. Each collection is one kitchen, named for the finishes you can see.
         </p>
         <dl class="facts">
           {
@@ -80,12 +88,12 @@ const featured = featuredCollections();
             const size = imageSize(image.file);
             return (
               <a class="card" href={`/collections/${collection.slug}`}>
-                <img
+                <Photo
                   src={imageSrc(collection.catalogueId, image.file)}
                   alt={image.alt}
                   width={size.w}
                   height={size.h}
-                  loading="lazy"
+                  sizes="(min-width: 760px) 50vw, 100vw"
                 />
                 <div>
                   <div class="index">{catalogueById(collection.catalogueId).title}</div>
@@ -102,7 +110,7 @@ const featured = featuredCollections();
 
   <section class="section" style="padding-top: 0">
     <div class="wrap-wide">
-      <p class="eyebrow">All sixteen</p>
+      <p class="eyebrow">Every collection</p>
       <h2 style="margin-bottom: 1rem">One photograph from each collection</h2>
       <div class="strip">
         {
@@ -111,12 +119,12 @@ const featured = featuredCollections();
             const size = imageSize(image.file);
             return (
               <a href={`/collections/${collection.slug}`}>
-                <img
+                <Photo
                   src={imageSrc(collection.catalogueId, image.file)}
                   alt={image.alt}
                   width={size.w}
                   height={size.h}
-                  loading="lazy"
+                  sizes="(min-width: 760px) 32vw, 78vw"
                 />
                 <span>{collection.name}</span>
               </a>
@@ -130,9 +138,9 @@ const featured = featuredCollections();
   <section class="band">
     <div class="wrap">
       <p class="eyebrow">Enquiry</p>
-      <h2>Ask about a collection.</h2>
+      <h2>Tell us the kitchen you want.</h2>
       <p class="lede" style="color: #e6dfd2">
-        Tell us which kitchen you are looking at. The address and telephone are on the contact page. Email, WhatsApp and social links are still to be confirmed.
+        Custom cabinets, made to your specification. The Guangzhou address and telephone are on the contact page.
       </p>
       <a class="btn" href="/contact">Request a quote</a>
     </div>

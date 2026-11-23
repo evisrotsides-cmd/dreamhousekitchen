@@ -1,0 +1,39 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  sizes?: string;
+  eager?: boolean;
+}
+
+const {
+  src,
+  alt,
+  width,
+  height,
+  sizes = "(min-width: 760px) 40vw, 100vw",
+  eager = false,
+} = Astro.props;
+
+const webp = src.replace(/\.jpe?g$/i, ".webp");
+const avif = src.replace(/\.jpe?g$/i, ".avif");
+const descriptor = `${width}w`;
+---
+
+<picture>
+  <source type="image/avif" srcset={`${avif} ${descriptor}`} sizes={sizes} />
+  <source type="image/webp" srcset={`${webp} ${descriptor}`} sizes={sizes} />
+  <img
+    src={src}
+    srcset={`${src} ${descriptor}`}
+    sizes={sizes}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+    fetchpriority={eager ? "high" : "auto"}
+  />
+</picture>

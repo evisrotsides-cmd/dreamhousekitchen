@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Photo from "../../components/Photo.astro";
 import { catalogueById } from "../../data/catalogues";
 import {
   collectionNeighbours,
@@ -27,8 +28,8 @@ const hero = collection.images[0];
 ---
 
 <Base
-  title={collection.name}
-  description={collection.summary}
+  title={`${collection.name} custom kitchen cabinets | Dream House`}
+  description={`${collection.summary} Custom kitchen cabinets by Dream House (德卡斯), a manufacturer in Guangzhou, China.`}
   image={imageSrc(collection.catalogueId, hero.file)}
 >
   <section class="page-hero">
@@ -59,12 +60,13 @@ const hero = collection.images[0];
               data-full={src}
               data-caption={`${collection.name} · catalogue page ${image.page}`}
             >
-              <img
+              <Photo
                 src={src}
                 alt={image.alt}
                 width={size.w}
                 height={size.h}
-                loading={index === 0 ? "eager" : "lazy"}
+                sizes="(min-width: 760px) 45vw, 100vw"
+                eager={index === 0}
               />
             </button>
           );
