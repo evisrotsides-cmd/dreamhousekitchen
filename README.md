@@ -32,15 +32,6 @@ These JPEGs were rendered from the Kitchen A catalogue PDF, because the prepared
 
 Do not publish unapproved work to the public site.
 
-- **Preview** (noindex, not for Google): `npm run deploy:preview` publishes to https://dreamhouse-kitchens-preview.surge.sh
-- **Production** (only after the owner approves): `npm run deploy:production` publishes to https://dreamhouse-kitchens.surge.sh
+The public site is https://dreamhousekitchen.com. A push to `main` builds the site and deploys it with GitHub Pages. There is no Surge publish step.
 
-`npm run build:preview` is the same preview build without uploading. Preview sets `SITE_PREVIEW=1`, which points canonical URLs at the preview host and adds `noindex`.
-
-Surge must already be logged in (`npx surge login`), or set the token the CLI expects.
-
-To point a domain you own at the approved site:
-
-1. Publish production with `npm run deploy:production`, or run `npx surge ./dist your-domain.com` after `npm run build`. Surge prints the DNS records if the domain is not pointed at it yet.
-2. Add those records at your DNS host, then publish once more.
-3. Set the production URL in `astro.config.mjs` and `src/data/site.ts`, then rebuild so the sitemap and canonical links match.
+`npm run build:preview` builds with `SITE_PREVIEW=1`, which adds `noindex` and disallows crawlers. It does not upload anything. Canonical URLs stay on https://dreamhousekitchen.com.

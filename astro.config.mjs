@@ -1,13 +1,9 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 
-const preview = process.env.SITE_PREVIEW === "1";
-
 // https://astro.build/config
 export default defineConfig({
-  site: preview
-    ? "https://dreamhouse-kitchens-preview.surge.sh"
-    : "https://dreamhouse-kitchens.surge.sh",
+  site: "https://dreamhousekitchen.com",
   vite: {
     define: {
       "process.env.SITE_PREVIEW": JSON.stringify(process.env.SITE_PREVIEW ?? ""),

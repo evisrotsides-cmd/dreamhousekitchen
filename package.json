@@ -10,9 +10,7 @@
     "build": "astro build",
     "build:preview": "SITE_PREVIEW=1 astro build",
     "preview": "astro preview",
-    "astro": "astro",
-    "deploy:preview": "SITE_PREVIEW=1 astro build && surge ./dist dreamhouse-kitchens-preview.surge.sh",
-    "deploy:production": "astro build && surge ./dist dreamhouse-kitchens.surge.sh"
+    "astro": "astro"
   },
   "dependencies": {
     "astro": "^7.4.13"

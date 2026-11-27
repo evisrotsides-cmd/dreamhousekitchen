@@ -3,7 +3,7 @@
  * Search the project for "TBC" or "to be confirmed" to find every placeholder.
  *
  * Confirmed: English name Dream House, the Guangzhou address, telephone,
- * email dreamhouse_kitchen@163.com, WhatsApp and WeChat on the same number.
+ * email info@dreamhousekitchen.com, WhatsApp and WeChat on the same number.
  * Social profile links are still unconfirmed and are not shown.
  *
  * To add kitchens, edit src/data/catalogues.ts and src/data/collections.ts.
@@ -17,7 +17,7 @@ export const brand = {
 } as const;
 
 export const contacts = {
-  email: "dreamhouse_kitchen@163.com",
+  email: "info@dreamhousekitchen.com",
   phoneDisplay: "+86 182 0067 5111",
   phoneTel: "+8618200675111",
   whatsappDisplay: "+86 182 0067 5111",
@@ -29,9 +29,7 @@ export const contacts = {
 /** Preview builds set SITE_PREVIEW=1. They are not the public site. */
 export const isPreview = process.env.SITE_PREVIEW === "1";
 
-export const siteUrl = isPreview
-  ? "https://dreamhouse-kitchens-preview.surge.sh"
-  : "https://dreamhouse-kitchens.surge.sh";
+export const siteUrl = "https://dreamhousekitchen.com";
 
 export const seo = {
   title: "Custom kitchen cabinets in Guangzhou | Dream House",
